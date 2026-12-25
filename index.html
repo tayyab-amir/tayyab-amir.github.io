@@ -9,168 +9,198 @@
 <meta property="og:description" content="Building and scaling backend systems in Ruby on Rails.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tayyab-amir.github.io/">
-<meta name="theme-color" content="#14245a">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314245a'/%3E%3Cpath d='M8 9h16v4h-6v11h-4V13H8z' fill='%237fe0c3'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#070b16">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23102a4c'/%3E%3Cpath d='M8 9h16v4h-6v11h-4V13H8z' fill='%2338d6c4'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:Gabarito;font-weight:400 900;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/gabarito@5/files/gabarito-latin-wght-normal.woff2) format("woff2")}
 @font-face{font-family:Schibsted;font-weight:400 900;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/schibsted-grotesk@5/files/schibsted-grotesk-latin-wght-normal.woff2) format("woff2")}
-:root{--deep:#14245a;--line:#4a5c9c;--pale:#c6d2f5;--mint:#7fe0c3;--page:#f6f8fc;--ink:#111a38;--soft:#56607d;--rule:#d3daea}
+:root{--bg:#070b16;--card:#0f1629;--line:#243050;--text:#eef3ff;--soft:#a5b1cc;--blue:#3f7cff;--teal:#38d6c4;--grad:linear-gradient(120deg,#5b92ff,#38d6c4)}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font:400 1.0625rem/1.6 Schibsted,system-ui,sans-serif;color:var(--ink);background:var(--page)}
-h1,h2,h3,.name,.result{font-family:Gabarito,system-ui,sans-serif;line-height:1.1;text-wrap:balance}
+html{scroll-behavior:smooth;scroll-padding-top:5.5rem;-webkit-text-size-adjust:100%}
+body{font:400 1.0625rem/1.65 Schibsted,system-ui,sans-serif;color:var(--soft);background:var(--bg)}
+h1,h2,h3,.brand,.big{font-family:Gabarito,system-ui,sans-serif;color:var(--text);line-height:1.1;text-wrap:balance}
 a{color:inherit;text-underline-offset:.2em}
 ul{list-style:none;padding:0}
+svg{flex:none}
 .nb{white-space:nowrap}
-:focus-visible{outline:3px solid var(--mint);outline-offset:3px;border-radius:4px}
-main :focus-visible,footer :focus-visible{outline-color:var(--deep)}
-.wrap{width:min(68rem,100% - 2.5rem);margin-inline:auto}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px}
+.wrap{width:min(74rem,100% - 2.5rem);margin-inline:auto}
 .skip{position:absolute;left:-999px}
-.skip:focus{left:1rem;top:1rem;background:#fff;color:var(--ink);padding:.5rem 1rem;z-index:9}
+.skip:focus{left:1rem;top:1rem;background:#fff;color:#000;padding:.5rem 1rem;z-index:20}
+
+/* Navigation */
+.top{position:sticky;top:0;z-index:10;background:rgba(7,11,22,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:1.5rem;min-height:4.5rem}
+.brand{display:flex;align-items:center;gap:.7rem;font-size:1.15rem;font-weight:700;text-decoration:none;margin-right:auto}
+.brand b{display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--grad);color:#04101c}
+.links{display:flex;gap:1.6rem}
+.links a{text-decoration:none;padding:.5rem 0}
+.links a:hover{color:var(--text)}
+.btn.menu{display:none}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.8rem 1.4rem;border:1px solid var(--line);border-radius:99px;color:var(--text);font-weight:600;text-decoration:none;background:rgba(15,22,41,.7)}
+.btn:hover{border-color:var(--teal)}
+.btn.main{background:var(--grad);border-color:transparent;color:#04101c;font-weight:700}
+.btn.main:hover{filter:brightness(1.1)}
+.top .btn{padding:.55rem 1.2rem}
 
 /* Hero */
-.hero{background:var(--deep);color:#fff;padding-bottom:3.5rem}
-nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.25rem 2rem;padding:1.25rem 0}
-.name{font-size:1.3rem;font-weight:700;text-decoration:none}
-nav ul{display:flex;gap:1.5rem}
-nav li a{display:block;padding:.5rem 0;text-decoration:none;color:var(--pale)}
-nav li a:hover{color:#fff;text-decoration:underline}
-h1{font-size:clamp(2.5rem,6.4vw,4.75rem);font-weight:700;letter-spacing:-.02em;max-width:17ch;margin-top:clamp(2.5rem,6vw,4.5rem);line-height:1.02}
-.intro{max-width:38rem;margin-top:1.5rem;font-size:1.15rem;color:var(--pale)}
-.actions{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.75rem;margin-top:2rem}
-.actions a{padding:.6rem 0}
-.actions .btn{background:var(--mint);color:var(--ink);font-weight:700;padding:.75rem 1.4rem;border-radius:.5rem;text-decoration:none}
-.actions .btn:hover{background:#a3ecd6}
+.hero{background:radial-gradient(48rem 34rem at 82% 45%,rgba(56,214,196,.17),transparent 70%),radial-gradient(46rem 32rem at 5% 0,rgba(63,124,255,.2),transparent 70%)}
+.hero .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:4rem;align-items:center;padding-block:clamp(2.25rem,4vw,3rem)}
+h1{font-size:clamp(3.2rem,8.5vw,6rem);font-weight:800;letter-spacing:-.025em;line-height:.98}
+h1 span{display:block;width:fit-content;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{margin-top:1.25rem;font-size:clamp(1.25rem,2.5vw,1.6rem);font-weight:600;color:var(--text)}
+.intro{margin-top:1rem;max-width:36rem;font-size:1.125rem}
+.intro strong{color:var(--text)}
+.actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.reach{display:flex;flex-wrap:wrap;gap:.4rem 1.75rem;margin-top:1.75rem;font-size:1rem}
+.reach>*{display:inline-flex;align-items:center;gap:.55rem;text-decoration:none}
+.reach a:hover{color:var(--text)}
+.photo{position:relative;width:min(100%,27rem);justify-self:center}
+.frame{position:relative;aspect-ratio:7/10;border-radius:1.75rem;padding:3px;background:var(--grad)}
+.frame>div{position:relative;height:100%;border-radius:inherit;overflow:hidden;background:linear-gradient(#17274b,#0b1222);display:grid;place-items:center}
+.frame .big{font-size:7rem;font-weight:800;opacity:.9}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+.tag{position:absolute;display:flex;align-items:center;gap:.5rem;background:#16203a;border:1px solid #35456f;border-radius:99px;color:var(--text);font-weight:700;padding:.55rem 1.05rem}
+.tag.a{top:6%;right:-1.25rem}.tag.b{bottom:1.5%;left:-1.75rem}
+.tag svg,.reach svg{color:var(--teal)}
 
-/* Backend layers */
-.work{margin-top:clamp(3rem,7vw,5rem)}
-.work h2{font-size:1.5rem;font-weight:600}
-.layers{display:grid;grid-template-columns:19rem 1fr;gap:2rem 4rem;margin-top:1.5rem}
-.stack{display:grid;gap:5px;align-content:start}
-.layer{background:#22346f;color:var(--pale);border:0;border-radius:.3rem;font:600 1.1rem/1.2 Schibsted,system-ui,sans-serif;text-align:left;padding:1.05rem 1.25rem;cursor:pointer}
-.layer:hover{background:#2f4285;color:#fff}
-.layer[aria-selected=true]{background:var(--mint);color:var(--ink)}
-.panels{display:grid;align-content:start}
-.panel{grid-area:1/1}
-.js .panel:not(.on){visibility:hidden}
-html:not(.js) .stack{display:none}
-html:not(.js) .panel{grid-area:auto;margin-bottom:2rem}
-.panel h3{font-size:clamp(1.6rem,3vw,2.1rem);font-weight:600}
-.panel dl{margin-top:1.25rem}
-.panel dt{font-weight:700;margin-top:1.1rem}
-.panel dd{color:var(--pale);max-width:56ch}
+/* Sections */
+.strip{border-block:1px solid var(--line);padding:1.75rem 0;text-align:center}
+.strip ul{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 2.75rem;margin-top:.75rem;font:700 1.3rem/1.4 Gabarito,system-ui,sans-serif;color:var(--text)}
+section{padding-top:6rem}
+h2{font-size:clamp(2.1rem,4.5vw,3rem);font-weight:700;letter-spacing:-.015em;margin-bottom:2.25rem}
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:3rem 4.5rem;align-items:start}
+.about p+p{margin-top:1rem}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1.75rem 2rem}
+.stats .big{display:block;font-size:2.7rem;font-weight:700;color:var(--teal)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:1.1rem;padding:1.6rem}
+.card h3{font-size:1.3rem;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.1rem}
+.chips li{background:#1a2442;color:#d5def4;border-radius:.45rem;padding:.25rem .7rem;font-size:.95rem}
+.project{display:flex;flex-direction:column}
+.project .big{font-size:1.9rem;font-weight:700;color:var(--teal);margin-bottom:.9rem}
+.project p{margin:.6rem 0 auto}
+.time{border-left:2px solid var(--line);margin-left:.5rem}
+.job{position:relative;padding-left:2.25rem}
+.job+.job{margin-top:3rem}
+.job::before{content:"";position:absolute;left:-9px;top:.35rem;width:16px;height:16px;border-radius:50%;background:var(--grad);box-shadow:0 0 0 5px var(--bg)}
+.job h3{font-size:1.55rem;font-weight:600}
+.job div p{color:var(--text)}.job .when{color:var(--soft)}
+.job ul{margin-top:1rem;max-width:72ch}
+.job li{position:relative;padding-left:1.25rem}
+.job li+li{margin-top:.5rem}
+.job li::before{content:"";position:absolute;left:0;top:.7em;width:.4rem;height:.4rem;border-radius:50%;background:var(--teal)}
+.edu{display:grid;grid-template-columns:1fr 1.4fr;gap:1.1rem}
+.edu p{margin-top:.6rem}
+.certs li{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;color:var(--text)}
+.certs li+li{border-top:1px solid var(--line)}
+.certs span{color:var(--soft)}
+.contact{margin-top:6rem;padding:5rem 0;text-align:center;border-top:1px solid var(--line);background:radial-gradient(45rem 24rem at 50% 100%,rgba(63,124,255,.25),transparent 70%)}
+.contact h2{margin-bottom:1rem}
+.contact .mail{display:inline-block;margin-top:1.25rem;color:var(--text);font-size:clamp(1.15rem,4.5vw,1.6rem);font-weight:600}
+.copy{font-family:inherit;font-size:inherit;line-height:inherit;cursor:pointer}
+.contact .actions{justify-content:center}
+.contact small{display:block;margin-top:3rem;font-size:.95rem}
 
-/* Content */
-main section{padding:4.5rem 0 0}
-main h2{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:700;letter-spacing:-.01em;margin-bottom:2rem}
-.job,.row{display:grid;grid-template-columns:15rem 1fr;gap:.5rem 3rem;padding:1.75rem 0;border-top:1px solid var(--rule)}
-.job h3{font-size:1.45rem;font-weight:600}
-.when{color:var(--soft)}
-.job li{max-width:62ch;padding-left:1.25rem;position:relative}
-.job li+li{margin-top:.6rem}
-.job li::before{content:"";position:absolute;left:0;top:.65em;width:.45rem;height:.45rem;border-radius:50%;background:var(--deep)}
-.row{padding:1.1rem 0}
-.row dt{font-weight:700}
-.row dd{max-width:62ch}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:0 4rem}
-.two h3{font-size:1.25rem;font-weight:600}
-.two li{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-top:1px solid var(--rule)}
-.two li span{color:var(--soft)}
-footer{margin-top:5rem;background:var(--mint);padding:4rem 0}
-footer h2{font-size:clamp(2rem,5vw,3.25rem);font-weight:700;letter-spacing:-.02em;max-width:18ch}
-footer .mail{display:inline-block;margin-top:1.25rem;font-size:clamp(1.05rem,3vw,1.5rem);font-weight:600;overflow-wrap:anywhere}
-footer ul{display:flex;flex-wrap:wrap;gap:.25rem 1.75rem;margin-top:1.25rem}
-footer li a{display:block;padding:.5rem 0}
-
-@media(max-width:44rem){
- nav ul{gap:1.25rem}
- .actions{gap:.5rem 1.1rem}
- .actions .btn{padding-inline:1.1rem}
- .layers,.job,.row,.two{grid-template-columns:1fr}
- .layer{padding-block:.85rem}
- .row{gap:.15rem}
- .two{gap:3rem}
- main section{padding-top:3.5rem}
+@media(max-width:62rem){
+ .js .btn.menu{display:inline-flex}
+ .menu{font:inherit;font-weight:600;cursor:pointer}
+ .links{order:9;width:100%;flex-wrap:wrap;gap:.25rem 1.5rem;padding-bottom:.9rem}
+ .js .links:not(.open){display:none}
+ .top .wrap{flex-wrap:wrap;gap:0 .6rem;padding-block:.9rem 0}
+ .top .brand,.top .btn{margin-bottom:.9rem}
+ .grid{grid-template-columns:1fr 1fr}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+@media(max-width:46rem){
+ .about,.grid,.edu{grid-template-columns:1fr}
+ .frame .big{font-size:5rem}
+ .tag{font-size:.95rem;padding:.4rem .85rem}
+ .tag.a{top:auto;bottom:5%;right:-.75rem}
+ .tag.b{display:none}
+ .hero .wrap{gap:2.5rem}
+ .hero .btn{padding:.65rem 1.1rem}
+ section{padding-top:4.5rem}
+ .brand span{display:none}
+}
+@media(max-width:34rem){
+ .hero .wrap{grid-template-columns:1fr}
+ .photo{width:min(100%,20rem)}
+ .tag.a{top:4%;bottom:auto}
+ .tag.b{display:flex;left:-.75rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
-<a class="skip" href="#experience">Skip to experience</a>
+<a class="skip" href="#about">Skip to content</a>
 
-<header class="hero"><div class="wrap">
-  <nav aria-label="Main">
-    <a class="name" href="#">Tayyab Amir</a>
-    <ul>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
+<header class="top"><nav class="wrap" aria-label="Main">
+  <a class="brand" href="#home" aria-label="Tayyab Amir, home"><b>TA</b><span>Tayyab Amir</span></a>
+  <ul class="links" id="links"><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#education">Education</a></li><li><a href="#contact">Contact</a></li></ul>
+  <button class="btn menu" aria-expanded="false" aria-controls="links">Menu</button>
+  <a class="btn main" href="#contact">Hire me</a>
+</nav></header>
 
-  <h1>I build and scale backend systems in Ruby on Rails.</h1>
-  <p class="intro">I'm Tayyab Amir, a Software Engineer with more than four years in <span class="nb">e-commerce</span>, marketplace automation and delivery platforms. I work at Etisalat – elGrocer, and before that spent two years at Qbatch. Based in Faisalabad, Pakistan.</p>
-  <div class="actions">
-    <a class="btn" href="assets/resume.pdf" download="Tayyab_Amir_Resume.pdf">Download resume</a>
-    <a href="https://github.com/tayyab-amir">GitHub</a>
-    <a href="https://www.linkedin.com/in/sheikh-tayeb-08a16717b/">LinkedIn</a>
-  </div>
-
-  <section class="work" aria-labelledby="work-title">
-    <h2 id="work-title">What I've built, layer by layer</h2>
-    <div class="layers">
-      <div class="stack" role="tablist" aria-orientation="vertical" aria-labelledby="work-title">
-        <button class="layer" role="tab" id="t0" aria-controls="p0" aria-selected="true">APIs</button>
-        <button class="layer" role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1">Integrations</button>
-        <button class="layer" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Core systems</button>
-        <button class="layer" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Data and events</button>
-        <button class="layer" role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">Infrastructure</button>
-      </div>
-      <div class="panels">
-        <div class="panel on" role="tabpanel" id="p0" aria-labelledby="t0">
-          <h3>Faster, cleaner APIs</h3>
-          <dl>
-            <dt>Etisalat – elGrocer</dt><dd>Refactored legacy APIs and improved response time by 25%.</dd>
-            <dt>Qbatch</dt><dd>Partnered with frontend and DevOps teams to deliver scalable, API-first solutions.</dd>
-          </dl>
-        </div>
-        <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
-          <h3>Connecting payments, search and marketplaces</h3>
-          <dl>
-            <dt>Etisalat – elGrocer</dt><dd>Integrated Stripe, Tabby and Etisalat Payment Gateway, and built real-time product sync across multiple Algolia accounts.</dd>
-            <dt>Qbatch</dt><dd>Automated dropshipping across Amazon, Walmart and Shopify, reducing manual workload by 70%.</dd>
-          </dl>
-        </div>
-        <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2">
-          <h3>Architecture that holds up as products grow</h3>
-          <dl>
-            <dt>Etisalat – elGrocer</dt><dd>Designed a multi-shipment order architecture that cut out-of-stock rates by 60%, and an AI-driven vehicle allocation engine using OpenAI APIs.</dd>
-            <dt>Qbatch</dt><dd>Upgraded the entire Ruby and Rails stack to the latest stable versions.</dd>
-          </dl>
-        </div>
-        <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3">
-          <h3>Data that moves reliably</h3>
-          <dl>
-            <dt>Etisalat – elGrocer</dt><dd>Built Kafka–Segment pipelines that helped increase retention by 40%, and strengthened database indexing.</dd>
-            <dt>Qbatch</dt><dd>Integrated AWS RDS and SQS to support scaling.</dd>
-          </dl>
-        </div>
-        <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4">
-          <h3>Consistent environments, visible performance</h3>
-          <dl>
-            <dt>Etisalat – elGrocer</dt><dd>Used New Relic for logging and performance monitoring.</dd>
-            <dt>Qbatch</dt><dd>Containerized all environments with Docker, and integrated AWS EC2 and S3.</dd>
-          </dl>
-        </div>
-      </div>
+<div class="hero" id="home"><div class="wrap">
+  <div>
+    <h1>Tayyab <span>Amir</span></h1>
+    <p class="role">Software Engineer (Ruby on Rails)</p>
+    <p class="intro">I build and scale backend systems for e-commerce, marketplaces and delivery platforms. My work has cut out-of-stock rates by <strong>60%</strong>, reduced manual workload by <strong>70%</strong> and improved API response time by <strong>25%</strong>.</p>
+    <div class="actions">
+      <a class="btn main" href="#experience">View experience</a>
+      <a class="btn" href="assets/resume.pdf" download="Tayyab_Amir_Resume.pdf"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Resume</a>
+      <a class="btn" href="https://github.com/tayyab-amir">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/sheikh-tayeb-08a16717b/">LinkedIn</a>
     </div>
-  </section>
-</div></header>
+    <div class="reach"><a href="mailto:tayyabsheikh10000@gmail.com"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>tayyabsheikh10000@gmail.com</a><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Faisalabad, Pakistan</span></div>
+  </div>
+  <div class="photo">
+    <!-- To change the photo, replace assets/photo.jpg (2:3 portrait) -->
+    <div class="frame"><div><span class="big" aria-hidden="true">TA</span><img src="assets/photo.jpg" alt="Tayyab Amir" onerror="this.remove()"></div></div>
+    <span class="tag a"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>4+ years</span>
+    <span class="tag b">Ruby on Rails</span>
+  </div>
+</div></div>
+
+<div class="strip"><div class="wrap">
+  <p>Platforms I've integrated</p>
+  <ul><li>Amazon</li><li>Walmart</li><li>Shopify</li><li>Stripe</li><li>Tabby</li><li>Algolia</li><li>Segment</li><li>OpenAI</li></ul>
+</div></div>
 
 <main class="wrap">
+  <section id="about">
+    <h2>About me</h2>
+    <div class="about">
+      <div>
+        <p>I'm a Software Engineer with more than four years of experience building backend systems, with hands-on full-stack work alongside. I work mainly in Ruby on Rails, PostgreSQL, Redis, Kafka and AWS.</p>
+        <p>I'm currently at Etisalat – elGrocer. Before that I spent two years at Qbatch, automating workflows across Amazon, Walmart and Shopify.</p>
+      </div>
+      <ul class="stats">
+        <li><span class="big">4+</span>years of experience</li>
+        <li><span class="big">70%</span>less manual workload</li>
+        <li><span class="big">60%</span>lower out-of-stock rates</li>
+        <li><span class="big">25%</span>faster API responses</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="grid">
+      <div class="card"><h3>Languages</h3><ul class="chips"><li>Ruby</li><li>JavaScript</li><li>C/C++</li></ul></div>
+      <div class="card"><h3>Frameworks and tools</h3><ul class="chips"><li>Ruby on Rails</li><li>ActiveAdmin</li><li>RSpec</li><li>Sidekiq</li><li>Resque</li><li>Docker</li><li>Git</li><li>CI/CD</li></ul></div>
+      <div class="card"><h3>APIs and architecture</h3><ul class="chips"><li>REST</li><li>GraphQL</li><li>Microservices</li><li>Performance optimization</li></ul></div>
+      <div class="card"><h3>Databases</h3><ul class="chips"><li>PostgreSQL</li><li>MySQL</li><li>Redis</li></ul></div>
+      <div class="card"><h3>Cloud and messaging</h3><ul class="chips"><li>AWS (EC2, S3, RDS, SQS)</li><li>Kafka</li></ul></div>
+      <div class="card"><h3>Integrations</h3><ul class="chips"><li>Amazon</li><li>Walmart</li><li>Shopify</li><li>Stripe</li><li>Tabby</li><li>Etisalat Payment Gateway</li><li>Algolia</li><li>Segment</li><li>OpenAI APIs</li><li>New Relic</li></ul></div>
+    </div>
+  </section>
+
   <section id="experience">
     <h2>Experience</h2>
+    <div class="time">
     <article class="job">
       <div><h3>Etisalat – elGrocer</h3><p>Software Engineer</p><p class="when">May 2024 – present</p></div>
       <ul>
@@ -194,69 +224,64 @@ footer li a{display:block;padding:.5rem 0}
         <li>Worked with frontend and DevOps teams to deliver API-first solutions.</li>
       </ul>
     </article>
+    </div>
   </section>
 
-  <section id="skills">
-    <h2>Skills</h2>
-    <dl>
-      <div class="row"><dt>Languages</dt><dd>Ruby, JavaScript, C/C++</dd></div>
-      <div class="row"><dt>Frameworks and tools</dt><dd>Ruby on Rails, ActiveAdmin, RSpec, Sidekiq, Resque, Docker, Git, CI/CD</dd></div>
-      <div class="row"><dt>APIs and architecture</dt><dd>REST, GraphQL, microservices, performance optimization</dd></div>
-      <div class="row"><dt>Databases</dt><dd>PostgreSQL, MySQL, Redis</dd></div>
-      <div class="row"><dt>Cloud and messaging</dt><dd>AWS (EC2, S3, RDS, SQS), Kafka</dd></div>
-      <div class="row"><dt>Integrations</dt><dd>Amazon, Walmart, Shopify, Stripe, Tabby, Etisalat Payment Gateway, Algolia, Segment, OpenAI APIs, New Relic</dd></div>
-    </dl>
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="grid">
+      <article class="card project"><span class="big">20–30 min faster</span><h3>AI vehicle allocation engine</h3><p>Selects the right delivery vehicle automatically, cutting delivery time.</p><ul class="chips"><li>elGrocer</li><li>OpenAI APIs</li></ul></article>
+      <article class="card project"><span class="big">60% fewer stock-outs</span><h3>Multi-shipment orders</h3><p>An order architecture that made orders more flexible and reduced out-of-stock rates.</p><ul class="chips"><li>elGrocer</li><li>Ruby on Rails</li></ul></article>
+      <article class="card project"><span class="big">40% higher retention</span><h3>User behavior pipelines</h3><p>Scalable event pipelines that capture user behavior for personalized marketing.</p><ul class="chips"><li>elGrocer</li><li>Kafka</li><li>Segment</li></ul></article>
+      <article class="card project"><span class="big">70% less manual work</span><h3>Marketplace automation</h3><p>Automated dropshipping workflows across three major marketplaces.</p><ul class="chips"><li>Qbatch</li><li>Amazon</li><li>Walmart</li><li>Shopify</li></ul></article>
+      <article class="card project"><span class="big">Real-time sync</span><h3>Dual-index product search</h3><p>Keeps products in sync across multiple Algolia accounts.</p><ul class="chips"><li>elGrocer</li><li>Algolia</li></ul></article>
+      <article class="card project"><span class="big">Consistent deploys</span><h3>Rails upgrade and containers</h3><p>Moved the entire Ruby and Rails stack to the latest stable versions and containerized every environment.</p><ul class="chips"><li>Qbatch</li><li>Ruby on Rails</li><li>Docker</li></ul></article>
+    </div>
   </section>
 
   <section id="education">
     <h2>Education and certifications</h2>
-    <div class="two">
-      <div>
-        <h3>BS Computer Science</h3>
-        <p>National University of Computer and Emerging Sciences <span class="nb">(FAST-NUCES)</span>, Faisalabad</p>
-        <p class="when">Jan 2018 – Dec 2022</p>
-      </div>
-      <ul>
-        <li>Algolia Certified Search Engineer <span>2024</span></li>
-        <li>Twilio Segment Certified Marketer <span>2024</span></li>
-        <li>Docker Fundamentals <span>2024</span></li>
-        <li>AWS Cloud Practitioner Essentials <span>2023</span></li>
-      </ul>
+    <div class="edu">
+      <div class="card"><h3>BS Computer Science</h3><p>National University of Computer and Emerging Sciences <span class="nb">(FAST-NUCES)</span>, Faisalabad</p><p>Jan 2018 – Dec 2022</p></div>
+      <ul class="card certs"><li>Algolia Certified Search Engineer <span>2024</span></li><li>Twilio Segment Certified Marketer <span>2024</span></li><li>Docker Fundamentals <span>2024</span></li><li>AWS Cloud Practitioner Essentials <span>2023</span></li></ul>
     </div>
   </section>
 </main>
 
-<footer id="contact"><div class="wrap">
-  <h2>Working on a Rails backend? Let's talk.</h2>
+<footer class="contact" id="contact"><div class="wrap">
+  <h2>Let's work together</h2>
+  <p>Have a role or a project in mind? Send me an email.</p>
   <a class="mail" href="mailto:tayyabsheikh10000@gmail.com">tayyabsheikh10000@gmail.com</a>
-  <ul>
-    <li><a href="https://www.linkedin.com/in/sheikh-tayeb-08a16717b/">LinkedIn</a></li>
-    <li><a href="https://github.com/tayyab-amir">GitHub</a></li>
-    <li><a href="assets/resume.pdf" download="Tayyab_Amir_Resume.pdf">Download resume</a></li>
-  </ul>
+  <div class="actions">
+    <a class="btn main" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=tayyabsheikh10000@gmail.com&amp;su=Job%20opportunity" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Write in Gmail</a>
+    <button class="btn copy" type="button">Copy email</button>
+    <a class="btn" href="assets/resume.pdf" download="Tayyab_Amir_Resume.pdf"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Resume</a>
+    <a class="btn" href="https://github.com/tayyab-amir">GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/in/sheikh-tayeb-08a16717b/">LinkedIn</a>
+  </div>
+  <small>© 2026 Tayyab Amir</small>
 </div></footer>
 
 <script>
-const layers = [...document.querySelectorAll(".layer")];
-const panels = [...document.querySelectorAll(".panel")];
-
-function show(i) {
-  layers.forEach((l, n) => {
-    l.setAttribute("aria-selected", n === i);
-    l.tabIndex = n === i ? 0 : -1;
-    panels[n].classList.toggle("on", n === i);
-  });
+const menu = document.querySelector(".menu");
+const links = document.getElementById("links");
+function setMenu(open) {
+  links.classList.toggle("open", open);
+  menu.setAttribute("aria-expanded", open);
 }
-layers.forEach((l, i) => {
-  l.addEventListener("click", () => show(i));
-  l.addEventListener("keydown", e => {
-    const next = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: layers.length - 1 }[e.key];
-    if (next === undefined) return;
-    e.preventDefault();
-    const n = (next + layers.length) % layers.length;
-    show(n);
-    layers[n].focus();
-  });
+menu.addEventListener("click", () => setMenu(!links.classList.contains("open")));
+links.addEventListener("click", () => setMenu(false));
+
+const copy = document.querySelector(".copy");
+copy.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText("tayyabsheikh10000@gmail.com");
+    copy.textContent = "Email copied";
+  } catch {
+    getSelection().selectAllChildren(document.querySelector(".mail"));
+    copy.textContent = "Email selected, press copy";
+  }
+  setTimeout(() => (copy.textContent = "Copy email"), 2500);
 });
 </script>
 </body>
