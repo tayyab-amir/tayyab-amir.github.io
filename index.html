@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tayyab Amir, Software Engineer (Ruby on Rails)</title>
+<meta name="description" content="Software Engineer in Faisalabad, Pakistan. Building and scaling Ruby on Rails backends: APIs, integrations, automation, event pipelines and cloud infrastructure.">
+<meta property="og:title" content="Tayyab Amir, Software Engineer (Ruby on Rails)">
+<meta property="og:description" content="Building and scaling backend systems in Ruby on Rails.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tayyab-amir.github.io/">
+<meta name="theme-color" content="#14245a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314245a'/%3E%3Cpath d='M8 9h16v4h-6v11h-4V13H8z' fill='%237fe0c3'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Gabarito;font-weight:400 900;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/gabarito@5/files/gabarito-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:Schibsted;font-weight:400 900;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/schibsted-grotesk@5/files/schibsted-grotesk-latin-wght-normal.woff2) format("woff2")}
+:root{--deep:#14245a;--line:#4a5c9c;--pale:#c6d2f5;--mint:#7fe0c3;--page:#f6f8fc;--ink:#111a38;--soft:#56607d;--rule:#d3daea}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 1.0625rem/1.6 Schibsted,system-ui,sans-serif;color:var(--ink);background:var(--page)}
+h1,h2,h3,.name,.result{font-family:Gabarito,system-ui,sans-serif;line-height:1.1;text-wrap:balance}
+a{color:inherit;text-underline-offset:.2em}
+ul{list-style:none;padding:0}
+.nb{white-space:nowrap}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px;border-radius:4px}
+main :focus-visible,footer :focus-visible{outline-color:var(--deep)}
+.wrap{width:min(68rem,100% - 2.5rem);margin-inline:auto}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:1rem;top:1rem;background:#fff;color:var(--ink);padding:.5rem 1rem;z-index:9}
+
+/* Hero */
+.hero{background:var(--deep);color:#fff;padding-bottom:3.5rem}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.25rem 2rem;padding:1.25rem 0}
+.name{font-size:1.3rem;font-weight:700;text-decoration:none}
+nav ul{display:flex;gap:1.5rem}
+nav li a{display:block;padding:.5rem 0;text-decoration:none;color:var(--pale)}
+nav li a:hover{color:#fff;text-decoration:underline}
+h1{font-size:clamp(2.5rem,6.4vw,4.75rem);font-weight:700;letter-spacing:-.02em;max-width:17ch;margin-top:clamp(2.5rem,6vw,4.5rem);line-height:1.02}
+.intro{max-width:38rem;margin-top:1.5rem;font-size:1.15rem;color:var(--pale)}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.75rem;margin-top:2rem}
+.actions a{padding:.6rem 0}
+.actions .btn{background:var(--mint);color:var(--ink);font-weight:700;padding:.75rem 1.4rem;border-radius:.5rem;text-decoration:none}
+.actions .btn:hover{background:#a3ecd6}
+
+/* Backend layers */
+.work{margin-top:clamp(3rem,7vw,5rem)}
+.work h2{font-size:1.5rem;font-weight:600}
+.layers{display:grid;grid-template-columns:19rem 1fr;gap:2rem 4rem;margin-top:1.5rem}
+.stack{display:grid;gap:5px;align-content:start}
+.layer{background:#22346f;color:var(--pale);border:0;border-radius:.3rem;font:600 1.1rem/1.2 Schibsted,system-ui,sans-serif;text-align:left;padding:1.05rem 1.25rem;cursor:pointer}
+.layer:hover{background:#2f4285;color:#fff}
+.layer[aria-selected=true]{background:var(--mint);color:var(--ink)}
+.panels{display:grid;align-content:start}
+.panel{grid-area:1/1}
+.js .panel:not(.on){visibility:hidden}
+html:not(.js) .stack{display:none}
+html:not(.js) .panel{grid-area:auto;margin-bottom:2rem}
+.panel h3{font-size:clamp(1.6rem,3vw,2.1rem);font-weight:600}
+.panel dl{margin-top:1.25rem}
+.panel dt{font-weight:700;margin-top:1.1rem}
+.panel dd{color:var(--pale);max-width:56ch}
+
+/* Content */
+main section{padding:4.5rem 0 0}
+main h2{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:700;letter-spacing:-.01em;margin-bottom:2rem}
+.job,.row{display:grid;grid-template-columns:15rem 1fr;gap:.5rem 3rem;padding:1.75rem 0;border-top:1px solid var(--rule)}
+.job h3{font-size:1.45rem;font-weight:600}
+.when{color:var(--soft)}
+.job li{max-width:62ch;padding-left:1.25rem;position:relative}
+.job li+li{margin-top:.6rem}
+.job li::before{content:"";position:absolute;left:0;top:.65em;width:.45rem;height:.45rem;border-radius:50%;background:var(--deep)}
+.row{padding:1.1rem 0}
+.row dt{font-weight:700}
+.row dd{max-width:62ch}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 4rem}
+.two h3{font-size:1.25rem;font-weight:600}
+.two li{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-top:1px solid var(--rule)}
+.two li span{color:var(--soft)}
+footer{margin-top:5rem;background:var(--mint);padding:4rem 0}
+footer h2{font-size:clamp(2rem,5vw,3.25rem);font-weight:700;letter-spacing:-.02em;max-width:18ch}
+footer .mail{display:inline-block;margin-top:1.25rem;font-size:clamp(1.05rem,3vw,1.5rem);font-weight:600;overflow-wrap:anywhere}
+footer ul{display:flex;flex-wrap:wrap;gap:.25rem 1.75rem;margin-top:1.25rem}
+footer li a{display:block;padding:.5rem 0}
+
+@media(max-width:44rem){
+ nav ul{gap:1.25rem}
+ .actions{gap:.5rem 1.1rem}
+ .actions .btn{padding-inline:1.1rem}
+ .layers,.job,.row,.two{grid-template-columns:1fr}
+ .layer{padding-block:.85rem}
+ .row{gap:.15rem}
+ .two{gap:3rem}
+ main section{padding-top:3.5rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+</style>
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="skip" href="#experience">Skip to experience</a>
+
+<header class="hero"><div class="wrap">
+  <nav aria-label="Main">
+    <a class="name" href="#">Tayyab Amir</a>
+    <ul>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <h1>I build and scale backend systems in Ruby on Rails.</h1>
+  <p class="intro">I'm Tayyab Amir, a Software Engineer with more than four years in <span class="nb">e-commerce</span>, marketplace automation and delivery platforms. I work at Etisalat – elGrocer, and before that spent two years at Qbatch. Based in Faisalabad, Pakistan.</p>
+  <div class="actions">
+    <a class="btn" href="assets/resume.pdf" download="Tayyab_Amir_Resume.pdf">Download resume</a>
+    <a href="https://github.com/tayyab-amir">GitHub</a>
+    <a href="https://www.linkedin.com/in/sheikh-tayeb-08a16717b/">LinkedIn</a>
+  </div>
+
+  <section class="work" aria-labelledby="work-title">
+    <h2 id="work-title">What I've built, layer by layer</h2>
+    <div class="layers">
+      <div class="stack" role="tablist" aria-orientation="vertical" aria-labelledby="work-title">
+        <button class="layer" role="tab" id="t0" aria-controls="p0" aria-selected="true">APIs</button>
+        <button class="layer" role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1">Integrations</button>
+        <button class="layer" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Core systems</button>
+        <button class="layer" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Data and events</button>
+        <button class="layer" role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">Infrastructure</button>
+      </div>
+      <div class="panels">
+        <div class="panel on" role="tabpanel" id="p0" aria-labelledby="t0">
+          <h3>Faster, cleaner APIs</h3>
+          <dl>
+            <dt>Etisalat – elGrocer</dt><dd>Refactored legacy APIs and improved response time by 25%.</dd>
+            <dt>Qbatch</dt><dd>Partnered with frontend and DevOps teams to deliver scalable, API-first solutions.</dd>
+          </dl>
+        </div>
+        <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
+          <h3>Connecting payments, search and marketplaces</h3>
+          <dl>
+            <dt>Etisalat – elGrocer</dt><dd>Integrated Stripe, Tabby and Etisalat Payment Gateway, and built real-time product sync across multiple Algolia accounts.</dd>
+            <dt>Qbatch</dt><dd>Automated dropshipping across Amazon, Walmart and Shopify, reducing manual workload by 70%.</dd>
+          </dl>
+        </div>
+        <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2">
+          <h3>Architecture that holds up as products grow</h3>
+          <dl>
+            <dt>Etisalat – elGrocer</dt><dd>Designed a multi-shipment order architecture that cut out-of-stock rates by 60%, and an AI-driven vehicle allocation engine using OpenAI APIs.</dd>
+            <dt>Qbatch</dt><dd>Upgraded the entire Ruby and Rails stack to the latest stable versions.</dd>
+          </dl>
+        </div>
+        <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3">
+          <h3>Data that moves reliably</h3>
+          <dl>
+            <dt>Etisalat – elGrocer</dt><dd>Built Kafka–Segment pipelines that helped increase retention by 40%, and strengthened database indexing.</dd>
+            <dt>Qbatch</dt><dd>Integrated AWS RDS and SQS to support scaling.</dd>
+          </dl>
+        </div>
+        <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4">
+          <h3>Consistent environments, visible performance</h3>
+          <dl>
+            <dt>Etisalat – elGrocer</dt><dd>Used New Relic for logging and performance monitoring.</dd>
+            <dt>Qbatch</dt><dd>Containerized all environments with Docker, and integrated AWS EC2 and S3.</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+</div></header>
+
+<main class="wrap">
+  <section id="experience">
+    <h2>Experience</h2>
+    <article class="job">
+      <div><h3>Etisalat – elGrocer</h3><p>Software Engineer</p><p class="when">May 2024 – present</p></div>
+      <ul>
+        <li>Engineered an AI-driven vehicle allocation engine with OpenAI APIs, cutting delivery time by 20–30 minutes.</li>
+        <li>Designed and implemented a multi-shipment order architecture, reducing out-of-stock rates by 60%.</li>
+        <li>Built Kafka–Segment pipelines that capture user behavior for personalized marketing, increasing retention by 40%.</li>
+        <li>Integrated and maintained Tabby, Etisalat Payment Gateway and Stripe for secure checkout.</li>
+        <li>Developed a dual-indexing system that syncs products across multiple Algolia accounts in real time.</li>
+        <li>Refactored legacy APIs, improving response time by 25%.</li>
+        <li>Strengthened database indexing and used New Relic for logging and performance monitoring.</li>
+        <li>Built and extended ActiveAdmin dashboards for internal operations teams.</li>
+      </ul>
+    </article>
+    <article class="job">
+      <div><h3>Qbatch</h3><p>Software Engineer</p><p class="when">Jun 2022 – Apr 2024</p></div>
+      <ul>
+        <li>Automated dropshipping workflows across Amazon, Walmart and Shopify, cutting manual workload by 70%.</li>
+        <li>Upgraded the entire Ruby and Rails stack to the latest stable versions, improving performance and security compliance.</li>
+        <li>Containerized all environments with Docker for more consistent CI/CD and deployments.</li>
+        <li>Integrated AWS EC2, S3, SQS and RDS to support scaling and resilience.</li>
+        <li>Worked with frontend and DevOps teams to deliver API-first solutions.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <dl>
+      <div class="row"><dt>Languages</dt><dd>Ruby, JavaScript, C/C++</dd></div>
+      <div class="row"><dt>Frameworks and tools</dt><dd>Ruby on Rails, ActiveAdmin, RSpec, Sidekiq, Resque, Docker, Git, CI/CD</dd></div>
+      <div class="row"><dt>APIs and architecture</dt><dd>REST, GraphQL, microservices, performance optimization</dd></div>
+      <div class="row"><dt>Databases</dt><dd>PostgreSQL, MySQL, Redis</dd></div>
+      <div class="row"><dt>Cloud and messaging</dt><dd>AWS (EC2, S3, RDS, SQS), Kafka</dd></div>
+      <div class="row"><dt>Integrations</dt><dd>Amazon, Walmart, Shopify, Stripe, Tabby, Etisalat Payment Gateway, Algolia, Segment, OpenAI APIs, New Relic</dd></div>
+    </dl>
+  </section>
+
+  <section id="education">
+    <h2>Education and certifications</h2>
+    <div class="two">
+      <div>
+        <h3>BS Computer Science</h3>
+        <p>National University of Computer and Emerging Sciences <span class="nb">(FAST-NUCES)</span>, Faisalabad</p>
+        <p class="when">Jan 2018 – Dec 2022</p>
+      </div>
+      <ul>
+        <li>Algolia Certified Search Engineer <span>2024</span></li>
+        <li>Twilio Segment Certified Marketer <span>2024</span></li>
+        <li>Docker Fundamentals <span>2024</span></li>
+        <li>AWS Cloud Practitioner Essentials <span>2023</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer id="contact"><div class="wrap">
+  <h2>Working on a Rails backend? Let's talk.</h2>
+  <a class="mail" href="mailto:tayyabsheikh10000@gmail.com">tayyabsheikh10000@gmail.com</a>
+  <ul>
+    <li><a href="https://www.linkedin.com/in/sheikh-tayeb-08a16717b/">LinkedIn</a></li>
+    <li><a href="https://github.com/tayyab-amir">GitHub</a></li>
+    <li><a href="assets/resume.pdf" download="Tayyab_Amir_Resume.pdf">Download resume</a></li>
+  </ul>
+</div></footer>
+
+<script>
+const layers = [...document.querySelectorAll(".layer")];
+const panels = [...document.querySelectorAll(".panel")];
+
+function show(i) {
+  layers.forEach((l, n) => {
+    l.setAttribute("aria-selected", n === i);
+    l.tabIndex = n === i ? 0 : -1;
+    panels[n].classList.toggle("on", n === i);
+  });
+}
+layers.forEach((l, i) => {
+  l.addEventListener("click", () => show(i));
+  l.addEventListener("keydown", e => {
+    const next = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: layers.length - 1 }[e.key];
+    if (next === undefined) return;
+    e.preventDefault();
+    const n = (next + layers.length) % layers.length;
+    show(n);
+    layers[n].focus();
+  });
+});
+</script>
+</body>
+</html>
